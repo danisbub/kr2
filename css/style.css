@@ -1,0 +1,493 @@
+/* ==========================================================
+   Адаптивный сайт хоккейной команды
+   Принцип: сначала стили для смартфона (узкий экран),
+   потом через @media добавляем правила для планшета и десктопа.
+   ========================================================== */
+
+/* ---------- 1. Цвета и общие настройки ---------- */
+:root {
+    --navy: #1a3a6b;      /* тёмно-синий: шапка, заголовки */
+    --blue: #2c5aa0;      /* синий: кнопки, рамки */
+    --ice: #eef4fb;       /* светло-голубой: фон блоков */
+    --yellow: #ffcc00;    /* жёлтый: текущая страница в меню */
+    --text: #1d2433;      /* цвет основного текста */
+    --radius: 12px;       /* скругление углов */
+}
+
+* {
+    box-sizing: border-box;   /* ширина элемента считается вместе с отступами и рамкой */
+}
+
+html {
+    scroll-behavior: smooth;  /* плавный переход по закладкам */
+    scroll-padding-top: 90px; /* закладка не прячется под шапкой */
+}
+
+body {
+    margin: 0;
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text);
+    background-color: #f4f8fc;
+}
+
+/* картинки и видео никогда не шире экрана */
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--navy);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 1.7rem;
+}
+
+h2 {
+    font-size: 1.4rem;
+}
+
+a {
+    color: var(--blue);
+}
+
+/* ---------- 2. Шапка и меню ---------- */
+.site-header {
+    position: sticky;         /* шапка остаётся наверху при прокрутке */
+    top: 0;
+    z-index: 20;
+    background-color: var(--navy);
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+}
+
+/* кнопка-бургер: видна только на узком экране */
+.burger {
+    padding: 6px 12px;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #ffffff;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* меню на узком экране скрыто и раскрывается по кнопке */
+.main-nav {
+    display: none;
+    width: 100%;
+}
+
+.main-nav.open {
+    display: block;
+}
+
+.main-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-nav a {
+    display: block;
+    padding: 10px 12px;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.main-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ссылка на текущую страницу выделена жёлтым (класс active ставит JS) */
+.main-nav a.active {
+    color: var(--navy);
+    font-weight: bold;
+    background-color: var(--yellow);
+}
+
+/* ---------- 3. Основное содержимое ---------- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+section {
+    margin-bottom: 32px;
+}
+
+/* навигация внутри страницы (закладки) */
+.local {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 24px;
+    padding: 10px 14px;
+    background-color: var(--ice);
+    border-radius: var(--radius);
+}
+
+.to-top {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+/* кнопки-ссылки */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    color: #ffffff;
+    font-size: 1rem;
+    text-decoration: none;
+    background-color: var(--navy);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--blue);
+}
+
+.btn-light {
+    color: var(--navy);
+    background-color: var(--yellow);
+}
+
+.btn-light:hover {
+    background-color: #ffd94d;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* ---------- 4. Главная страница ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr;   /* на смартфоне: одна колонка */
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.hero img {
+    width: 100%;
+    border-radius: var(--radius);
+}
+
+.lead {
+    font-size: 1.1rem;
+}
+
+/* универсальная сетка карточек: сколько влезет колонок шириной от 240px */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(26, 58, 107, 0.15);
+}
+
+.card-body {
+    padding: 12px 14px 16px;
+}
+
+.card h3 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+}
+
+.card p {
+    margin: 0;
+}
+
+/* ---------- 5. Галерея ---------- */
+.card img {
+    width: 100%;
+    aspect-ratio: 3 / 2;      /* все фото одной пропорции 600x400 */
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+.video-box video {
+    width: 100%;
+    max-width: 720px;
+    border-radius: var(--radius);
+    background-color: #000000;
+}
+
+/* окно с увеличенным фото */
+.lightbox {
+    max-width: 95vw;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+}
+
+.lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.lightbox img {
+    max-width: 95vw;
+    max-height: 90vh;
+    border-radius: var(--radius);
+}
+
+/* ---------- Магазин ---------- */
+.product img {
+    aspect-ratio: 1 / 1;      /* фото маек квадратные */
+    cursor: default;
+}
+
+.price {
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.qty input {
+    width: 80px;
+    padding: 8px;
+    font-size: 1rem;
+    border: 1px solid #9bb3d3;
+    border-radius: 8px;
+}
+
+.total {
+    font-size: 1.3rem;
+}
+
+/* ---------- 6. Страница о студенте и программе ---------- */
+.facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px 16px;
+    margin: 16px 0;
+    padding: 14px;
+    background-color: var(--ice);
+    border-radius: var(--radius);
+}
+
+.facts dt {
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.facts dd {
+    margin: 0 0 8px;
+}
+
+/* карточки людей: сколько влезет колонок шириной от 240 до 320 пикселей */
+.people {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
+    justify-content: center;
+    gap: 16px;
+}
+
+.people > div {
+    display: flex;
+}
+
+.person {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    text-align: center;
+    background-color: #ffffff;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(26, 58, 107, 0.15);
+}
+
+.person img {
+    width: 150px;
+    height: 190px;
+    margin-bottom: 12px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.person h3 {
+    margin: 0 0 4px;
+}
+
+.person .role {
+    margin: 0 0 8px;
+    color: #55627a;
+}
+
+.person p {
+    margin: 4px 0;
+    overflow-wrap: anywhere;   /* длинная почта переносится, а не вылезает за экран */
+}
+
+.person .buttons {
+    justify-content: center;
+}
+
+.error {
+    padding: 12px;
+    background-color: #fff3cd;
+    border-radius: 8px;
+}
+
+/* ---------- 7. Форма заказа ---------- */
+.form {
+    display: grid;
+    gap: 16px;
+    max-width: 560px;
+    padding: 16px;
+    background-color: var(--ice);
+    border: 1px solid var(--blue);
+    border-radius: var(--radius);
+}
+
+.form label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.form input[type="text"],
+.form input[type="number"],
+.form select,
+.form textarea {
+    width: 100%;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 1rem;           /* 16px: на iPhone страница не увеличивается при вводе */
+    border: 1px solid #9bb3d3;
+    border-radius: 8px;
+}
+
+.radio-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+
+.radio-row label {
+    margin: 0;
+    font-weight: normal;
+}
+
+.steps li {
+    margin-bottom: 6px;
+}
+
+/* ---------- 8. Подвал ---------- */
+.site-footer {
+    margin-top: 32px;
+    padding: 20px 16px;
+    color: #55627a;
+    font-size: 0.95rem;
+    text-align: center;
+    border-top: 1px solid #ccd8e8;
+}
+
+/* ==========================================================
+   Планшет: от 600 пикселей
+   ========================================================== */
+@media (min-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 24px;
+    }
+
+    .facts {
+        grid-template-columns: 220px 1fr;
+    }
+
+    .facts dd {
+        margin: 0;
+    }
+
+}
+
+/* ==========================================================
+   Десктоп: от 800 пикселей — меню в одну строку
+   ========================================================== */
+@media (min-width: 800px) {
+    .burger {
+        display: none;
+    }
+
+    .main-nav {
+        display: block;
+        width: auto;
+    }
+
+    .main-nav ul {
+        flex-direction: row;
+    }
+
+    .hero {
+        grid-template-columns: 1.1fr 1fr;        /* текст слева, фото справа */
+        gap: 32px;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+    }
+}

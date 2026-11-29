@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Я и моя образовательная программа</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+        <h1 id="top">Я и моя образовательная программа</h1>
+
+        <nav class="local" aria-label="Разделы страницы">
+            <a href="#program">Раздел 1. Образовательная программа</a>
+            <a href="#student">Раздел 2. Студент</a>
+            <a href="#staff">Раздел 3. Руководитель и менеджер</a>
+            <a href="#top">К началу страницы</a>
+        </nav>
+
+        <!-- все данные на этой странице скрипт js/program.js читает из файла data/program.json -->
+        <section id="program">
+            <h2>Образовательная программа</h2>
+            <div id="program-box"></div>
+            <a class="to-top" href="#top">К началу страницы</a>
+        </section>
+
+        <section id="student">
+            <h2>Студент</h2>
+            <div class="people">
+                <div id="student-box"></div>
+            </div>
+            <a class="to-top" href="#top">К началу страницы</a>
+        </section>
+
+        <section id="staff">
+            <h2>Руководитель и менеджер программы</h2>
+            <div class="people">
+                <div id="head-box"></div>
+                <div id="manager-box"></div>
+            </div>
+            <a class="to-top" href="#top">К началу страницы</a>
+        </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="js/site.js"></script>
+    <script src="js/program.js"></script>
+</body>
+</html>

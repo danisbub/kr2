@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Форма отзыва. Хоккейная команда «Северный ворон»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+        <h1 id="top">Форма</h1>
+
+        <nav class="local" aria-label="Разделы страницы">
+            <a href="#feedback">Раздел 1. Отзыв о команде</a>
+            <a href="#how">Раздел 2. Как заполнить форму</a>
+            <a href="#top">К началу страницы</a>
+        </nav>
+
+        <section id="feedback">
+            <h2>Отзыв о команде</h2>
+
+            <!-- форма отправляет данные на удалённый сервер; все поля сразу заполнены значениями по умолчанию -->
+            <form class="form" action="https://www.google.com/" method="get" target="_blank">
+                <!-- скрытые поля: пользователь их не видит, но они уходят на сервер -->
+                <input type="hidden" name="team" value="Северный ворон">
+                <input type="hidden" name="season" value="2026/2027">
+
+                <div>
+                    <label for="fio">Фамилия и имя</label>
+                    <input type="text" id="fio" name="fio" value="Иван Иванов" required>
+                </div>
+
+                <div>
+                    <label for="rating">Оценка команды от 1 до 5</label>
+                    <input type="number" id="rating" name="rating" value="5" min="1" max="5" required>
+                </div>
+
+                <div>
+                    <label>Как вы узнали о команде</label>
+                    <div class="radio-row">
+                        <label><input type="radio" name="source" value="friends"> От друзей</label>
+                        <label><input type="radio" name="source" value="social"> Из соцсетей</label>
+                        <label><input type="radio" name="source" value="match" checked> На матче</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="comment">Ваш отзыв</label>
+                    <textarea id="comment" name="comment" rows="4">Желаю команде побед!</textarea>
+                </div>
+
+                <div>
+                    <button class="btn" type="submit">Отправить отзыв</button>
+                </div>
+            </form>
+            <a class="to-top" href="#top">К началу страницы</a>
+        </section>
+
+        <section id="how">
+            <h2>Как заполнить форму</h2>
+            <ol class="steps">
+                <li>Впишите фамилию и имя.</li>
+                <li>Поставьте оценку команде от 1 до 5.</li>
+                <li>Выберите, как вы узнали о команде.</li>
+                <li>Напишите отзыв и нажмите «Отправить отзыв»: данные уйдут на сервер и откроются в новой вкладке.</li>
+            </ol>
+            <a class="to-top" href="#top">К началу страницы</a>
+        </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="js/site.js"></script>
+</body>
+</html>

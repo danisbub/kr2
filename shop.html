@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Магазин маек. Хоккейная команда «Северный ворон»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+        <h1 id="top">Магазин</h1>
+
+        <nav class="local" aria-label="Разделы страницы">
+            <a href="#catalog">Раздел 1. Каталог маек</a>
+            <a href="#customer">Раздел 2. Данные заказчика</a>
+            <a href="#top">К началу страницы</a>
+        </nav>
+
+        <!-- всё, что находится в форме, уходит на удалённый сервер -->
+        <form action="https://www.google.com/" method="get" target="_blank">
+            <input type="hidden" name="team" value="Северный ворон">
+            <input type="hidden" name="season" value="2026/2027">
+
+            <section id="catalog">
+                <h2>Каталог маек</h2>
+                <p>Укажите, сколько маек каждого вида вы хотите заказать. Цены условные.</p>
+                <!-- карточки маек создаёт скрипт js/shop.js по данным из файла data/products.json -->
+                <div class="grid" id="shop-grid"></div>
+                <a class="to-top" href="#top">К началу страницы</a>
+            </section>
+
+            <section id="customer">
+                <h2>Данные заказчика</h2>
+                <div class="form">
+                    <div>
+                        <label for="customer_name">Фамилия и имя заказчика</label>
+                        <input type="text" id="customer_name" name="customer_name" value="Иван Иванов" required>
+                    </div>
+
+                    <div>
+                        <label>Размер</label>
+                        <div class="radio-row">
+                            <label><input type="radio" name="size" value="S"> S</label>
+                            <label><input type="radio" name="size" value="M" checked> M</label>
+                            <label><input type="radio" name="size" value="L"> L</label>
+                            <label><input type="radio" name="size" value="XL"> XL</label>
+                        </div>
+                    </div>
+
+                    <p class="total">Итого: <strong id="total">0 ₽</strong></p>
+
+                    <div>
+                        <button class="btn" type="submit">Отправить заказ</button>
+                    </div>
+                </div>
+                <a class="to-top" href="#top">К началу страницы</a>
+            </section>
+        </form>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="js/site.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>

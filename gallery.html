@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Галерея. Хоккейная команда «Северный ворон»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+        <h1 id="top">Галерея</h1>
+
+        <nav class="local" aria-label="Разделы страницы">
+            <a href="#photos">Раздел 1. Фотографии</a>
+            <a href="#video">Раздел 2. Видео</a>
+            <a href="#top">К началу страницы</a>
+        </nav>
+
+        <section id="photos">
+            <h2>Фотографии с матчей</h2>
+            <p>Нажмите на фотографию, чтобы увидеть её крупнее.</p>
+            <!-- блоки с фото создаёт скрипт js/gallery.js по данным из файла data/gallery.json -->
+            <div class="grid" id="gallery-grid"></div>
+            <a class="to-top" href="#top">К началу страницы</a>
+        </section>
+
+        <section id="video" class="video-box">
+            <h2>Видео</h2>
+            <video controls preload="metadata">
+                <source src="video/video1.mp4" type="video/mp4">
+                Ваш браузер не воспроизводит видео.
+            </video>
+            <p>Видео с игры.</p>
+            <a class="to-top" href="#top">К началу страницы</a>
+        </section>
+
+        <!-- окно для увеличенного фото -->
+        <dialog id="lightbox" class="lightbox">
+            <img id="lightbox-img" src="" alt="">
+        </dialog>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="js/site.js"></script>
+    <script src="js/gallery.js"></script>
+</body>
+</html>
