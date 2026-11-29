@@ -22,7 +22,7 @@
     "photo": "images/student.jpg",
     "links": [
       { "title": "Контрольная работа 1", "url": "https://danisbub.github.io/KR-1/" },
-      { "title": "Контрольная работа 2", "url": "https://danisbub.github.io/KR-2/" }
+      { "title": "Контрольная работа 2", "url": "https://danisbub.github.io/kr2/" }
     ]
   },
   "head": {
