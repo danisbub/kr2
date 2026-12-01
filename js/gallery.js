@@ -1,46 +1,52 @@
-// ==========================================================
-// Галерея: читаем данные из файла data/gallery.json
-// и для каждой записи создаём одинаковый блок (карточку).
-// ==========================================================
+const grid = document.getElementById('gallery-grid');
+const lightbox = document.getElementById('lightbox');
+const bigImage = document.getElementById('lightbox-img');
 
-var grid = document.getElementById("gallery-grid");
-var lightbox = document.getElementById("lightbox");
-var lightboxImg = document.getElementById("lightbox-img");
+// карточка с фотографией
+function photoCard(photo) {
+    return `
+        <article class="card">
+            <img src="${photo.file}" alt="${photo.title}" loading="lazy">
+            <div class="card-body">
+                <h3>${photo.title}</h3>
+                <p>${photo.text}</p>
+            </div>
+        </article>
+    `;
+}
 
-fetch("data/gallery.json")
-    .then(function (answer) {
-        return answer.json();
-    })
-    .then(function (photos) {
-        // повторяем один и тот же блок для каждого фото из файла
-        for (var i = 0; i < photos.length; i++) {
-            var card = document.createElement("article");
-            card.className = "card";
-            card.innerHTML =
-                '<img src="' + photos[i].file + '" alt="' + photos[i].title + '" loading="lazy">' +
-                '<div class="card-body">' +
-                    '<h3>' + photos[i].title + '</h3>' +
-                    '<p>' + photos[i].text + '</p>' +
-                '</div>';
-            grid.appendChild(card);
-        }
+// открыть фото крупно
+function openPhoto(event) {
+    bigImage.src = event.target.src;
+    bigImage.alt = event.target.alt;
+    lightbox.showModal();
+}
 
-        // нажатие на фото открывает его крупнее
-        var images = grid.getElementsByTagName("img");
-        for (var j = 0; j < images.length; j++) {
-            images[j].addEventListener("click", function (event) {
-                lightboxImg.src = event.target.src;
-                lightboxImg.alt = event.target.alt;
-                lightbox.showModal();
-            });
-        }
-    })
-    .catch(function () {
-        grid.innerHTML = '<p class="error">Не удалось загрузить данные галереи. ' +
-            'Откройте сайт через интернет (GitHub Pages) или через локальный сервер.</p>';
+// показать все фотографии
+function showGallery(photos) {
+    grid.innerHTML = photos.map(photoCard).join('');
+
+    grid.querySelectorAll('img').forEach(function (img) {
+        img.onclick = openPhoto;
     });
+}
 
-// нажатие на увеличенное фото закрывает окно
-lightbox.addEventListener("click", function () {
+// сообщение, если данные не загрузились
+function showError() {
+    grid.innerHTML = `
+        <p class="error">
+            Не удалось загрузить данные галереи.
+            Откройте сайт через интернет (GitHub Pages) или через локальный сервер.
+        </p>
+    `;
+}
+
+fetch('data/gallery.json')
+    .then(response => response.json())
+    .then(showGallery)
+    .catch(showError);
+
+// закрыть фото по клику
+lightbox.onclick = function () {
     lightbox.close();
-});
+};

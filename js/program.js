@@ -1,52 +1,74 @@
-// ==========================================================
-// Страница «Я и моя образовательная программа».
-// Все данные читаем из файла data/program.json.
-// ==========================================================
+const programBox = document.getElementById('program-box');
 
-// Карточка человека (студент, руководитель, менеджер)
-function personCard(person) {
-    var html = '<img src="' + person.photo + '" alt="' + person.fio + '">';
-    html += '<p class="role">' + person.role + '</p>';
-    html += '<h3>' + person.fio + '</h3>';
-    html += '<p>' + person.text + '</p>';
-    html += '<p><a href="mailto:' + person.email + '">' + person.email + '</a></p>';
-    html += '<div class="buttons">';
-    for (var i = 0; i < person.links.length; i++) {
-        html += '<a class="btn" href="' + person.links[i].url + '" target="_blank">' + person.links[i].title + '</a>';
-    }
-    html += '</div>';
-
-    var card = document.createElement("div");
-    card.className = "person";
-    card.innerHTML = html;
-    return card;
+// кнопка-ссылка
+function linkButton(link) {
+    return `
+        <a class="btn" href="${link.url}" target="_blank">${link.title}</a>
+    `;
 }
 
-fetch("data/program.json")
-    .then(function (answer) {
-        return answer.json();
-    })
-    .then(function (data) {
-        // --- описание образовательной программы ---
-        var program = data.program;
-        var html = '<h3>' + program.name + '</h3>';
-        for (var i = 0; i < program.description.length; i++) {
-            html += '<p>' + program.description[i] + '</p>';
-        }
-        html += '<dl class="facts">';
-        for (var j = 0; j < program.facts.length; j++) {
-            html += '<dt>' + program.facts[j].label + '</dt><dd>' + program.facts[j].value + '</dd>';
-        }
-        html += '</dl>';
-        html += '<a class="btn btn-light" href="' + program.site + '" target="_blank">Сайт образовательной программы</a>';
-        document.getElementById("program-box").innerHTML = html;
+// карточка одного человека
+function personCard(person) {
+    return `
+        <div class="person">
+            <img src="${person.photo}" alt="${person.fio}">
+            <p class="role">${person.role}</p>
+            <h3>${person.fio}</h3>
+            <p>${person.text}</p>
+            <p>
+                <a href="mailto:${person.email}">${person.email}</a>
+            </p>
+            <div class="buttons">
+                ${person.links.map(linkButton).join('')}
+            </div>
+        </div>
+    `;
+}
 
-        // --- студент, руководитель, менеджер ---
-        document.getElementById("student-box").appendChild(personCard(data.student));
-        document.getElementById("head-box").appendChild(personCard(data.head));
-        document.getElementById("manager-box").appendChild(personCard(data.manager));
-    })
-    .catch(function () {
-        document.getElementById("program-box").innerHTML = '<p class="error">Не удалось загрузить данные. ' +
-            'Откройте сайт через интернет (GitHub Pages) или через локальный сервер.</p>';
-    });
+// абзац описания
+function paragraph(text) {
+    return `<p>${text}</p>`;
+}
+
+// строка с фактом о программе
+function factRow(fact) {
+    return `
+        <dt>${fact.label}</dt>
+        <dd>${fact.value}</dd>
+    `;
+}
+
+// заполняем страницу
+function showProgram(data) {
+    const program = data.program;
+
+    programBox.innerHTML = `
+        <h3>${program.name}</h3>
+        ${program.description.map(paragraph).join('')}
+        <dl class="facts">
+            ${program.facts.map(factRow).join('')}
+        </dl>
+        <a class="btn btn-light" href="${program.site}" target="_blank">
+            Сайт образовательной программы
+        </a>
+    `;
+
+    document.getElementById('student-box').innerHTML = personCard(data.student);
+    document.getElementById('head-box').innerHTML = personCard(data.head);
+    document.getElementById('manager-box').innerHTML = personCard(data.manager);
+}
+
+// сообщение, если данные не загрузились
+function showError() {
+    programBox.innerHTML = `
+        <p class="error">
+            Не удалось загрузить данные.
+            Откройте сайт через интернет (GitHub Pages) или через локальный сервер.
+        </p>
+    `;
+}
+
+fetch('data/program.json')
+    .then(response => response.json())
+    .then(showProgram)
+    .catch(showError);
