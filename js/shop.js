@@ -25,6 +25,14 @@ function countTotal() {
     let sum = 0;
 
     grid.querySelectorAll('input').forEach(function (input, index) {
+        // не даём заказать меньше 0 или больше 10
+        if (input.value < 0) {
+            input.value = 0;
+        }
+        if (input.value > 10) {
+            input.value = 10;
+        }
+
         sum += products[index].price * Number(input.value);
     });
 
