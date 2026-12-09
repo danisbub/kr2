@@ -1,26 +1,18 @@
-/* ==========================================================
-   Адаптивный сайт хоккейной команды
-   Принцип: сначала стили для смартфона (узкий экран),
-   потом через @media добавляем правила для планшета и десктопа.
-   ========================================================== */
-
-/* ---------- 1. Цвета и общие настройки ---------- */
 :root {
-    --navy: #1a3a6b;      /* тёмно-синий: шапка, заголовки */
-    --blue: #2c5aa0;      /* синий: кнопки, рамки */
-    --ice: #eef4fb;       /* светло-голубой: фон блоков */
-    --yellow: #ffcc00;    /* жёлтый: текущая страница в меню */
-    --text: #1d2433;      /* цвет основного текста */
-    --radius: 12px;       /* скругление углов */
+    --navy: #1a3a6b;      
+    --blue: #2c5aa0;      
+    --ice: #eef4fb;       
+    --yellow: #ffcc00;    
+    --text: #1d2433;      
+    --radius: 12px;       
 }
 
 * {
-    box-sizing: border-box;   /* ширина элемента считается вместе с отступами и рамкой */
-}
+    box-sizing: border-box;   
 
 html {
-    scroll-behavior: smooth;  /* плавный переход по закладкам */
-    scroll-padding-top: 90px; /* закладка не прячется под шапкой */
+    scroll-behavior: smooth;  
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -31,8 +23,6 @@ body {
     color: var(--text);
     background-color: #f4f8fc;
 }
-
-/* картинки и видео никогда не шире экрана */
 img,
 video {
     display: block;
@@ -58,10 +48,8 @@ h2 {
 a {
     color: var(--blue);
 }
-
-/* ---------- 2. Шапка и меню ---------- */
 .site-header {
-    position: sticky;         /* шапка остаётся наверху при прокрутке */
+    position: sticky;       
     top: 0;
     z-index: 20;
     background-color: var(--navy);
@@ -92,8 +80,6 @@ a {
     height: 44px;
     border-radius: 8px;
 }
-
-/* кнопка-бургер: видна только на узком экране */
 .burger {
     padding: 6px 12px;
     font-size: 1.5rem;
@@ -104,8 +90,6 @@ a {
     border-radius: 8px;
     cursor: pointer;
 }
-
-/* меню на узком экране скрыто и раскрывается по кнопке */
 .main-nav {
     display: none;
     width: 100%;
@@ -135,15 +119,11 @@ a {
 .main-nav a:hover {
     background-color: rgba(255, 255, 255, 0.15);
 }
-
-/* ссылка на текущую страницу выделена жёлтым (класс active ставит JS) */
 .main-nav a.active {
     color: var(--navy);
     font-weight: bold;
     background-color: var(--yellow);
 }
-
-/* ---------- 3. Основное содержимое ---------- */
 .container {
     max-width: 1100px;
     margin: 0 auto;
@@ -153,8 +133,6 @@ a {
 section {
     margin-bottom: 32px;
 }
-
-/* навигация внутри страницы (закладки) */
 .local {
     display: flex;
     flex-wrap: wrap;
@@ -170,8 +148,6 @@ section {
     margin-top: 8px;
     font-size: 0.95rem;
 }
-
-/* кнопки-ссылки */
 .btn {
     display: inline-block;
     padding: 10px 18px;
@@ -203,11 +179,9 @@ section {
     gap: 10px;
     margin-top: 12px;
 }
-
-/* ---------- 4. Главная страница ---------- */
 .hero {
     display: grid;
-    grid-template-columns: 1fr;   /* на смартфоне: одна колонка */
+    grid-template-columns: 1fr; 
     gap: 20px;
     align-items: center;
     margin-bottom: 32px;
@@ -221,8 +195,6 @@ section {
 .lead {
     font-size: 1.1rem;
 }
-
-/* универсальная сетка карточек: сколько влезет колонок шириной от 240px */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -248,11 +220,9 @@ section {
 .card p {
     margin: 0;
 }
-
-/* ---------- 5. Галерея ---------- */
 .card img {
     width: 100%;
-    aspect-ratio: 3 / 2;      /* все фото одной пропорции 600x400 */
+    aspect-ratio: 3 / 2;     
     object-fit: cover;
     cursor: zoom-in;
 }
@@ -263,8 +233,6 @@ section {
     border-radius: var(--radius);
     background-color: #000000;
 }
-
-/* окно с увеличенным фото */
 .lightbox {
     max-width: 95vw;
     padding: 0;
@@ -281,10 +249,8 @@ section {
     max-height: 90vh;
     border-radius: var(--radius);
 }
-
-/* ---------- Магазин ---------- */
 .product img {
-    aspect-ratio: 1 / 1;      /* фото маек квадратные */
+    aspect-ratio: 1 / 1;     
     cursor: default;
 }
 
@@ -312,8 +278,6 @@ section {
 .total {
     font-size: 1.3rem;
 }
-
-/* ---------- 6. Страница о студенте и программе ---------- */
 .facts {
     display: grid;
     grid-template-columns: 1fr;
@@ -332,8 +296,6 @@ section {
 .facts dd {
     margin: 0 0 8px;
 }
-
-/* карточки людей: сколько влезет колонок шириной от 240 до 320 пикселей */
 .people {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
@@ -376,7 +338,7 @@ section {
 
 .person p {
     margin: 4px 0;
-    overflow-wrap: anywhere;   /* длинная почта переносится, а не вылезает за экран */
+    overflow-wrap: anywhere;  
 }
 
 .person .buttons {
@@ -388,8 +350,6 @@ section {
     background-color: #fff3cd;
     border-radius: 8px;
 }
-
-/* ---------- 7. Форма заказа ---------- */
 .form {
     display: grid;
     gap: 16px;
@@ -413,7 +373,7 @@ section {
     width: 100%;
     padding: 10px;
     font-family: inherit;
-    font-size: 1rem;           /* 16px: на iPhone страница не увеличивается при вводе */
+    font-size: 1rem;         
     border: 1px solid #9bb3d3;
     border-radius: 8px;
 }
@@ -432,8 +392,6 @@ section {
 .steps li {
     margin-bottom: 6px;
 }
-
-/* ---------- 8. Подвал ---------- */
 .site-footer {
     margin-top: 32px;
     padding: 20px 16px;
@@ -442,10 +400,6 @@ section {
     text-align: center;
     border-top: 1px solid #ccd8e8;
 }
-
-/* ==========================================================
-   Планшет: от 600 пикселей
-   ========================================================== */
 @media (min-width: 600px) {
     h1 {
         font-size: 2rem;
@@ -464,10 +418,6 @@ section {
     }
 
 }
-
-/* ==========================================================
-   Десктоп: от 800 пикселей — меню в одну строку
-   ========================================================== */
 @media (min-width: 800px) {
     .burger {
         display: none;
@@ -483,7 +433,7 @@ section {
     }
 
     .hero {
-        grid-template-columns: 1.1fr 1fr;        /* текст слева, фото справа */
+        grid-template-columns: 1.1fr 1fr;      
         gap: 32px;
     }
 
