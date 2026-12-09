@@ -1,8 +1,6 @@
 const grid = document.getElementById('shop-grid');
 const totalBox = document.getElementById('total');
 let products = [];
-
-// карточка майки
 function productCard(product) {
     return `
         <article class="card product">
@@ -19,13 +17,10 @@ function productCard(product) {
         </article>
     `;
 }
-
-// считаем сумму заказа
 function countTotal() {
     let sum = 0;
 
     grid.querySelectorAll('input').forEach(function (input, index) {
-        // не даём заказать меньше 0 или больше 10
         if (input.value < 0) {
             input.value = 0;
         }
@@ -38,8 +33,6 @@ function countTotal() {
 
     totalBox.textContent = sum.toLocaleString('ru-RU') + ' ₽';
 }
-
-// показать все майки
 function showShop(list) {
     products = list;
     grid.innerHTML = products.map(productCard).join('');
@@ -50,8 +43,6 @@ function showShop(list) {
 
     countTotal();
 }
-
-// сообщение, если данные не загрузились
 function showError() {
     grid.innerHTML = `
         <p class="error">
